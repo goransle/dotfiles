@@ -111,6 +111,7 @@ test('round-trips managed files and portable Codex preferences through Git', () 
         '.config/fish/private.config.fish',
         '.config/opencode/.git/config',
         '.config/opencode/service.json',
+        '.agents/experiments/example/results.md',
         '.agents/skills/example/node_modules/package/index.js',
         '.agents/skills/tests/__pycache__/test.pyc',
         '.codex/skills/.system/example/SKILL.md',
@@ -184,6 +185,23 @@ test('mirrors removals and leaves unrelated staged files alone', () => {
     successful(sync('push'));
     expect(git(['ls-tree', '-r', '--name-only', 'HEAD', '.agents'])).toBe('.agents/.skill-lock.json');
     expect(git(['diff', '--cached', '--name-only'])).toBe('unrelated');
+});
+
+test('keeps experiments local even when their removal is staged', () => {
+    const path = '.agents/experiments/notes.md';
+    write(repo, path, 'checkout only');
+    git(['add', '-f', path]);
+    git(['commit', '-m', 'Previously tracked experiment']);
+    git(['rm', '--cached', path]);
+    write(home, path, 'home only');
+    write(home, '.agents/skills/example/SKILL.md', 'new skill');
+
+    successful(sync('push'));
+    expect(read(repo, path)).toBe('checkout only');
+    expect(git(['diff', '--cached', '--diff-filter=D', '--name-only'])).toBe(path);
+    expect(git(['show', 'HEAD:.agents/skills/example/SKILL.md'])).toBe('new skill');
+    successful(sync('pull'));
+    expect(read(home, path)).toBe('home only');
 });
 
 test('leaves home untouched when Git pull fails', () => {

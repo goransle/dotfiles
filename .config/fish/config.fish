@@ -15,7 +15,10 @@ if status is-interactive
     set -gx EDITOR nvim
     set -gx AWS_SDK_JS_SUPPRESS_MAINTENANCE_MODE_MESSAGE 1
     set -gx FIREFOX_BIN /Applications/Firefox.app/Contents/MacOS/firefox
-    set -gx OMLX_API_KEY omlx
+
+    if test -r "$__fish_config_dir/private.config.fish"
+        source "$__fish_config_dir/private.config.fish"
+    end
 
     alias python=python3
     alias ga="git add"

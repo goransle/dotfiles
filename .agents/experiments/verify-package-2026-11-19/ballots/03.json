@@ -1,6 +1,0 @@
-{
-  "ranking": ["I", "H", "F", "G", "A", "D", "C", "B", "J", "E"],
-  "reason": "I requires proof that the consumer installed the exact archive, allows equivalent package-manager evidence, and checks the actual runner or bundler before asserting the promised behavior. Its PR note captures expected and observed results with the versions and commands needed to replay them.",
-  "weakness": "I leaves equivalent package-manager proof undefined and could be clearer about distinguishing a peer or harness misconfiguration from an install failure under a supported setup.",
-  "alternative": "H explicitly verifies CSS resolution and excludes inherited overrides, but requires a matching lockfile integrity field and omits relevant peer versions from its evidence checklist."
-}

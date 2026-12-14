@@ -9,8 +9,10 @@ Run with Git and Bun (tested with Bun 1.4.5). No package install is needed.
 - `bun test` runs the sync tests against temporary homes and local Git remotes.
 
 The path list lives in [files.ts](files.ts). Bunches and Hammerspoon sync
-only on macOS. The `.agents/` snapshot includes skills, experiments and the
-skill lockfile. Installed dependencies, caches and `private.*` files are skipped.
+only on macOS. The `.agents/` snapshot includes skills and the skill lockfile.
+Experiments in `.agents/experiments/`, installed dependencies, caches and
+`private.*` files stay local. Interactive Fish shells load
+`~/.config/fish/private.config.fish` when it exists.
 
 Codex syncs `AGENTS.md`, personal skills and the preferences listed in
 [codex.ts](codex.ts). Credentials, project trust, MCP servers and system

@@ -1,5 +1,5 @@
 import { $ } from 'bun';
-import { cpSync, existsSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, readdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
 import { syncPreferences } from './codex.ts';
@@ -20,6 +20,7 @@ function include(source: string) {
     const name = basename(source);
     return !excluded.has(name) && !name.startsWith('private.') &&
         !name.startsWith('.env') && !name.includes('.bak') &&
+        !source.endsWith('/.agents/experiments') &&
         !source.endsWith('/.config/opencode/service.json');
 }
 
@@ -38,7 +39,13 @@ export function sync(direction: 'push' | 'pull', paths = files) {
             syncPreferences(source, target, pushing);
         } else {
             // Mirror deletions in Git, but keep local-only files on pull.
-            if (pushing) rmSync(target, { recursive: true, force: true });
+            if (pushing) {
+                // Preserve ignored experiments in the checkout, too.
+                const targets = path === '.agents' && lstatSync(target, { throwIfNoEntry: false })?.isDirectory()
+                    ? readdirSync(target).filter(name => name !== 'experiments').map(name => join(target, name))
+                    : [target];
+                for (const entry of targets) rmSync(entry, { recursive: true, force: true });
+            }
             cpSync(source, target, {
                 recursive: true,
                 verbatimSymlinks: true,
@@ -57,6 +64,7 @@ async function push() {
     await $`git status`;
 
     // Commit only managed files, even if unrelated edits are already staged.
+    paths.push(':(exclude).agents/experiments');
     const changes = await $`git diff --cached --no-renames --name-only -z -- ${paths}`.arrayBuffer();
     if (changes.byteLength) {
         const message = `Update ${new Date().toISOString()}`;

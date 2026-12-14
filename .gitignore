@@ -3,6 +3,7 @@ private.*
 node_modules/
 __pycache__/
 .venv/
+/.agents/experiments/
 .codex/*
 !.codex/AGENTS.md
 !.codex/config.toml

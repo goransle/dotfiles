@@ -1,6 +1,0 @@
-{
-  "ranking": ["I", "G", "A", "H", "D", "C", "F", "B", "J", "E"],
-  "reason": "I ties package-manager evidence to the tarball bytes and checks the actual resolver in an isolated install. Its browser example asserts that the JSX group spans the intended children and checks computed style when promised.",
-  "weakness": "I leaves equivalent package-manager evidence undefined and could more explicitly require a supported setup before attributing an install failure to the package.",
-  "alternative": "G handles provenance, lockfile replay, and failure attribution well. Its Grid example asks for the expected header structure but does not explicitly require the group to span the intended children, and its identity check assumes a suitable lockfile."
-}
