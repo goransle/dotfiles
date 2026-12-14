@@ -1,41 +1,80 @@
-import { copy } from "https://deno.land/std@0.192.0/fs/mod.ts";
-import { join, fromFileUrl, dirname } from "https://deno.land/std@0.152.0/path/posix.ts";
-import home_dir from "https://deno.land/x/dir@1.5.1/home_dir/mod.ts";
-import { files } from "./files.ts";
+import { $ } from 'bun';
+import { cpSync, existsSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, join } from 'node:path';
+import { syncPreferences } from './codex.ts';
+import { files } from './files.ts';
 
-const { args, remove } = Deno;
-
-const home = home_dir() || '';
-const toSync = files;
-
-const __dirname = dirname(fromFileUrl(import.meta.url));
-
-async function runGitCommand(argsCmd: string[]) {
-  const command = new Deno.Command('git', { args: argsCmd, cwd: __dirname }).spawn();
-  await command.status;
+const repo = import.meta.dir;
+const home = homedir();
+if (!home || home === repo) {
+    throw new Error('Expected a home directory separate from the dotfiles repo');
 }
 
-async function addFile(path: string) {
-  const toPath = join(__dirname, path);
-  await remove(toPath, { recursive : true, }).catch(console.log);
+const excluded = new Set([
+    '.git', '.DS_Store', '.venv', '.playwright-mcp', '.ruff_cache',
+    'node_modules', '__pycache__', '.system',
+]);
 
-  await copy(join(home, path), toPath, { overwrite: true });
+function include(source: string) {
+    const name = basename(source);
+    return !excluded.has(name) && !name.startsWith('private.') &&
+        !name.startsWith('.env') && !name.includes('.bak') &&
+        !source.endsWith('/.config/opencode/service.json');
 }
 
+export function sync(direction: 'push' | 'pull', paths = files) {
+    const pushing = direction === 'push';
+    const copied: string[] = [];
+    for (const path of paths) {
+        const source = join(pushing ? home : repo, path);
+        const target = join(pushing ? repo : home, path);
+        if (!existsSync(source)) {
+            console.warn(`Skipping missing ${source}`);
+            continue;
+        }
 
-if (args.includes('push')) {
-  await Promise.all(toSync.map(path => addFile(path)));
-  await runGitCommand(['add', '.']);
-  await runGitCommand(['status']);
-
-  await runGitCommand(['commit', '-m', 'Update ' + (new Date).toISOString()]);
-  await runGitCommand(['push']);
+        if (path === '.codex/config.toml') {
+            syncPreferences(source, target, pushing);
+        } else {
+            // Mirror deletions in Git, but keep local-only files on pull.
+            if (pushing) rmSync(target, { recursive: true, force: true });
+            cpSync(source, target, {
+                recursive: true,
+                verbatimSymlinks: true,
+                filter: include,
+            });
+        }
+        copied.push(path);
+    }
+    return copied;
 }
 
-if (args.includes('pull')) {
-  await runGitCommand(['pull']);
+async function push() {
+    const paths = sync('push');
+    if (!paths.length) return;
+    await $`git add -- ${paths}`;
+    await $`git status`;
 
-  await Promise.all(toSync.map(path => {
-   return copy(join(__dirname, path), join(home, path), { overwrite: true })
-  }));
+    // Commit only managed files, even if unrelated edits are already staged.
+    const changes = await $`git diff --cached --no-renames --name-only -z -- ${paths}`.arrayBuffer();
+    if (changes.byteLength) {
+        const message = `Update ${new Date().toISOString()}`;
+        await $`git --literal-pathspecs commit --only -m ${message} --pathspec-from-file=- --pathspec-file-nul < ${changes}`;
+    }
+    await $`git push`;
+}
+
+if (import.meta.main) {
+    $.cwd(repo);
+    const args = Bun.argv.slice(2);
+    if (!args.length || args.some(arg => arg !== 'push' && arg !== 'pull')) {
+        console.error('Usage: bun dotsync.ts <push|pull>');
+        process.exit(1);
+    }
+    if (args.includes('push')) await push();
+    if (args.includes('pull')) {
+        await $`git pull`;
+        sync('pull');
+    }
 }

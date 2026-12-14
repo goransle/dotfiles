@@ -1,11 +1,15 @@
-import system from "https://deno.land/x/dos@v0.11.0/os/systemInfo.ts";
-
-const macOnly = [
-    'bunches'
-]
+export const agentFiles = [
+    '.agents',
+    '.codex/AGENTS.md',
+    '.codex/skills',
+    '.codex/config.toml',
+];
 
 export const files = [
     '.config/nvim',
     '.config/fish',
-    '.nvmrc'
-].concat(system.platform() === 'darwin' ? macOnly : [])
+    '.config/opencode',
+    '.nvmrc',
+    ...agentFiles,
+    ...(process.platform === 'darwin' ? ['bunches', '.hammerspoon'] : []),
+];

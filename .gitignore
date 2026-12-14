@@ -1,2 +1,10 @@
 .DS_Store
 private.*
+node_modules/
+__pycache__/
+.venv/
+.codex/*
+!.codex/AGENTS.md
+!.codex/config.toml
+!.codex/skills/
+.codex/skills/.system/
