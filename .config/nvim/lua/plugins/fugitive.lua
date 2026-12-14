@@ -5,7 +5,7 @@ return {
 
     local function add_current_file()
       local file = vim.api.nvim_buf_get_name(0)
-      vim.cmd(':Git add ' .. file)
+      vim.cmd('Git add ' .. vim.fn.fnameescape(file))
       print('Git added ' .. file)
     end
 

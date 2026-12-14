@@ -3,7 +3,7 @@ return {
   event = "VeryLazy",
   lazy = true,
   branch = "harpoon2",
-  dependencies = { 'plenary' },
+  dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     local harpoon = require('harpoon');
     harpoon.setup({

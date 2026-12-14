@@ -4,7 +4,6 @@ set listchars=tab:▸\ ,eol:¬
 
 lua require('init')
 
-:COQnow -s
 :tnoremap <Esc><Esc> <C-\><C-n>
 :tnoremap <leader><Esc> <C-\><C-n>
 :tnoremap <C-'> <C-\><C-n>

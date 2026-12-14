@@ -1,0 +1,11 @@
+{
+  // GitHub Copilot premium models
+  // Best for: Work environments with Copilot access
+  "model": "github-copilot/claude-opus-4.5",
+  "small_model": "github-copilot/claude-sonnet-4.5",
+  "agents": {
+    "orchestrators": "github-copilot/claude-opus-4.5",
+    "implementation": "github-copilot/claude-opus-4.5",
+    "specialists": "github-copilot/claude-sonnet-4.5"
+  }
+}

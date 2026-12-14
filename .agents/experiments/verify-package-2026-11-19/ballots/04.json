@@ -1,0 +1,6 @@
+{
+  "ranking": ["H", "G", "I", "C", "A", "B", "F", "D", "J", "E"],
+  "reason": "H binds the lockfile to the exact archive bytes, checks the installed CSS and JS through consumer resolution, excludes inherited workspace overrides, and tests the visible header span in a browser. Its installed CLI example makes the same approach concrete beyond UI packages.",
+  "weakness": "H asks for Node and package manager versions in the PR note but does not explicitly capture resolved peer versions, which can affect installation and replay.",
+  "alternative": "G retains the lockfile and distinguishes supported-setup failures from blockers explicitly. Its Grid check calls for header structure without requiring the group to span its children, and its stylesheet assertion applies even when styling is outside the promise."
+}

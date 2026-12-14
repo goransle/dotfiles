@@ -1,0 +1,17 @@
+{
+  "ranking": [
+    "I",
+    "H",
+    "C",
+    "F",
+    "G",
+    "D",
+    "A",
+    "B",
+    "J",
+    "E"
+  ],
+  "reason": "I requires proof that the installed archive matches the requested bytes, checks resolution in the actual runner, and tests the promised result at runtime. Its Grid example checks the span over the named children and a computed style when styling is part of the promise.",
+  "weakness": "I does not explicitly say to verify that a peer or tooling error reproduces in a supported setup before assigning Fail to the package.",
+  "alternative": "H checks CSS resolution explicitly and uses a separate checkout for PR builds, but assumes lockfile integrity is available and omits peer versions from its PR evidence."
+}

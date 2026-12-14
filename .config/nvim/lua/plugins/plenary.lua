@@ -1,1 +1,1 @@
-return { 'nvim-lua/plenary.nvim', name = 'plenary' }
+return { 'nvim-lua/plenary.nvim' }

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ponytail Review"
+  short_description: "Review code changes for bugs, risk, and complexity"
+policy:
+  allow_implicit_invocation: false

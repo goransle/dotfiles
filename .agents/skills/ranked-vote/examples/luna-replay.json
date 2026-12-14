@@ -1,0 +1,134 @@
+{
+  "ideas": {
+    "A": "Discovery source availability",
+    "B": "Placement of implementation evidence",
+    "C": "Week-over-week attempts by tool",
+    "D": "Visual review argument usage",
+    "E": "Protected-tool access friction",
+    "F": "Discovery search latency"
+  },
+  "voters": [
+    "vote01",
+    "vote02",
+    "vote03",
+    "vote04",
+    "vote05",
+    "vote06",
+    "vote07",
+    "vote08",
+    "vote09",
+    "vote10"
+  ],
+  "ballots": [
+    {
+      "voter": "vote01",
+      "ranking": [
+        "E",
+        "A",
+        "B",
+        "C",
+        "F",
+        "D"
+      ]
+    },
+    {
+      "voter": "vote02",
+      "ranking": [
+        "A",
+        "B",
+        "E",
+        "D",
+        "C",
+        "F"
+      ]
+    },
+    {
+      "voter": "vote03",
+      "ranking": [
+        "A",
+        "B",
+        "F",
+        "D",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "voter": "vote04",
+      "ranking": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "voter": "vote05",
+      "ranking": [
+        "E",
+        "A",
+        "D",
+        "C",
+        "B",
+        "F"
+      ]
+    },
+    {
+      "voter": "vote06",
+      "ranking": [
+        "B",
+        "A",
+        "F",
+        "E",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "voter": "vote07",
+      "ranking": [
+        "B",
+        "A",
+        "E",
+        "F",
+        "D",
+        "C"
+      ]
+    },
+    {
+      "voter": "vote08",
+      "ranking": [
+        "E",
+        "D",
+        "C",
+        "A",
+        "B",
+        "F"
+      ]
+    },
+    {
+      "voter": "vote09",
+      "ranking": [
+        "C",
+        "A",
+        "D",
+        "F",
+        "E",
+        "B"
+      ]
+    },
+    {
+      "voter": "vote10",
+      "ranking": [
+        "B",
+        "A",
+        "E",
+        "C",
+        "F",
+        "D"
+      ]
+    }
+  ]
+}

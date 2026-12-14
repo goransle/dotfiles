@@ -1,0 +1,7 @@
+{
+  "name": "review-all-layout-check",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

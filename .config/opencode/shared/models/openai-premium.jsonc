@@ -1,0 +1,11 @@
+{
+  // OpenAI GPT-5 premium models
+  // Best for: High-quality code generation
+  "model": "openai/gpt-5.4",
+  "small_model": "openai/gpt-5.2",
+  "agents": {
+    "orchestrators": "openai/gpt-5.3-codex",
+    "implementation": "openai/gpt-5.3-codex",
+    "specialists": "openai/gpt-5.4"
+  }
+}

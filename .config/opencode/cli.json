@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "solarized",
+    "mode": "light"
+  },
+  "keybinds": {
+    "session.rename": "none"
+  },
+  "plugins": [],
+  "scroll": {
+    "acceleration": true
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": false,
+    "thinking": "show"
+  },
+  "animations": true,
+  "terminal": {
+    "title": false,
+    "copy": "manual"
+  },
+  "mini": {
+    "thinking": "show",
+    "tools": "show",
+    "shell_output": "show"
+  },
+  "debug": {
+    "devtools": false
+  }
+}

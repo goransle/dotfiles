@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "root": "/Users/goranslettemark/.config/opencode",
+  "installed": {
+    "https://registry.kdco.dev::kdco/code-philosophy@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "code-philosophy",
+      "revision": "1.0.0",
+      "hash": "c41fffa9bb00b6e3b7df547158a0ba29d47a783d4b3299af5f0c8ed3dfcd621c",
+      "files": [
+        {
+          "path": "skills/code-philosophy/SKILL.md",
+          "hash": ""
+        }
+      ],
+      "installedAt": "2026-02-27T12:23:03.902Z",
+      "owner": {
+        "type": "user"
+      }
+    },
+    "https://registry.kdco.dev::kdco/code-review@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "code-review",
+      "revision": "1.0.0",
+      "hash": "5b5d505d4fb9b1623940937d6d4773ae2679995dcc08be6153a390965c7c256f",
+      "files": [
+        {
+          "path": "skills/code-review/SKILL.md",
+          "hash": ""
+        }
+      ],
+      "installedAt": "2026-02-27T12:23:03.901Z",
+      "owner": {
+        "type": "user"
+      }
+    },
+    "https://registry.kdco.dev::kdco/frontend-philosophy@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "frontend-philosophy",
+      "revision": "1.0.0",
+      "hash": "b90812b8ffb040eef0d31a87222eaa9471e168cc1792425e2767f2235268febe",
+      "files": [
+        {
+          "path": "skills/frontend-philosophy/SKILL.md",
+          "hash": ""
+        }
+      ],
+      "installedAt": "2026-02-27T12:23:03.902Z",
+      "owner": {
+        "type": "user"
+      }
+    },
+    "https://registry.kdco.dev::kdco/plan-protocol@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "plan-protocol",
+      "revision": "1.0.0",
+      "hash": "50dae3e515ac7d89b2081ec501cc05f7e00c6a706635abc2b6a6e9a52347bdc0",
+      "files": [
+        {
+          "path": "skills/plan-protocol/SKILL.md",
+          "hash": ""
+        }
+      ],
+      "installedAt": "2026-02-27T12:23:03.900Z",
+      "owner": {
+        "type": "user"
+      }
+    },
+    "https://registry.kdco.dev::kdco/plan-review@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "plan-review",
+      "revision": "1.0.0",
+      "hash": "cb99ef1ef4518ecbbc0083d892327f1819d045c50c8765733dd9de1470e4b8b6",
+      "files": [
+        {
+          "path": "skills/plan-review/SKILL.md",
+          "hash": ""
+        }
+      ],
+      "installedAt": "2026-02-27T12:23:03.901Z",
+      "owner": {
+        "type": "user"
+      }
+    },
+    "https://registry.kdco.dev::kdco/workspace@1.0.0": {
+      "registryUrl": "https://registry.kdco.dev",
+      "registryName": "kdco",
+      "name": "workspace",
+      "revision": "1.0.0",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [],
+      "installedAt": "2026-02-27T12:23:03.903Z",
+      "owner": {
+        "type": "user"
+      }
+    }
+  }
+}

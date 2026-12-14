@@ -1,0 +1,115 @@
+name: Nightly config review
+
+on:
+  schedule:
+    # Run every night at 03:17 UTC.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nightly-config-review
+  cancel-in-progress: false
+
+jobs:
+  open-config-review-task:
+    name: Open config improvement task
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create or update nightly config review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REVIEW_LABEL: nightly-config-review
+        run: |
+          set -euo pipefail
+
+          gh label create "$REVIEW_LABEL" \
+            --repo "$REPOSITORY" \
+            --description "Recurring task to inspect and improve OpenCode configuration" \
+            --color "7057ff" \
+            --force
+
+          config_files=$(
+            git ls-files \
+              'opencode.json' \
+              'opencode-mem.jsonc' \
+              'ocx.jsonc' \
+              'profiles/**/*.jsonc' \
+              'shared/**/*.jsonc' \
+              'prompts/**/*.md' \
+              'agent/**/*.md' \
+              'skills/**/SKILL.md' \
+              'plugin/**/*.ts' \
+              'plugin/**/*.md' \
+              'command/**/*.md' \
+            | sed 's/^/- `/' | sed 's/$/`/'
+          )
+
+          body_file=$(mktemp)
+          cat > "$body_file" <<BODY
+          ## Nightly OpenCode config improvement task
+
+          This recurring task asks an agent to identify and improve this OpenCode configuration.
+
+          ### Objective
+          Review the tracked OpenCode configuration and propose or implement one small, high-signal improvement that makes the setup clearer, safer, faster, or easier to maintain.
+
+          ### Scope
+          Focus on configuration, prompts, skills, profiles, permissions, and plugins. Prefer deletion over addition, avoid duplicate memory/instructions, and keep changes concise.
+
+          ### Suggested review checklist
+          - [ ] Compare base config with profile overrides for drift or stale model assignments.
+          - [ ] Check prompts and skills for duplicate, outdated, or contradictory instructions.
+          - [ ] Review permissions for least privilege and consistency across agents.
+          - [ ] Look for config comments or docs that no longer match runtime config.
+          - [ ] If a worthwhile improvement is found, open a focused PR with tests/checks.
+          - [ ] If no improvement is warranted, close this issue with a short note.
+
+          ### Files to consider
+          ${config_files:-No matching config files found.}
+
+          ### Run
+          $RUN_URL
+          BODY
+
+          existing_issue=$(
+            gh issue list \
+              --repo "$REPOSITORY" \
+              --label "$REVIEW_LABEL" \
+              --state open \
+              --json number \
+              --jq '.[0].number // empty'
+          )
+
+          if [ -n "$existing_issue" ]; then
+            gh issue comment "$existing_issue" \
+              --repo "$REPOSITORY" \
+              --body "Nightly config review ran again. Reuse this open task rather than creating a duplicate. Run: $RUN_URL"
+          else
+            mention_file=$(mktemp)
+            cat > "$mention_file" <<COMMENT
+            @copilot Please review this nightly OpenCode config improvement task.
+
+            Run: $RUN_URL
+            COMMENT
+
+            new_issue_url=$(
+              gh issue create \
+                --repo "$REPOSITORY" \
+                --title "Nightly OpenCode config review" \
+                --label "$REVIEW_LABEL" \
+                --body-file "$body_file"
+            )
+
+            gh issue comment "$new_issue_url" \
+              --repo "$REPOSITORY" \
+              --body-file "$mention_file"
+          fi

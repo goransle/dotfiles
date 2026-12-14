@@ -19,33 +19,49 @@ return {
   opts = {
     -- Define your formatters
     formatters_by_ft = {
-      lua = { "lua_ls" },
+      lua = { "stylua" },
       python = { "isort", "black" },
-      javascript = { "deno_fmt", "eslint_d", "prettierd", "prettier", stop_after_first = true },
+      javascript = {
+        "eslint",
+        "prettierd",
+        stop_after_first = true,
+        lsp_format = "never",
+      },
+      typescript = {
+        "eslint",
+        lsp_format = "never"
+      },
     },
     -- Set default options
     default_format_opts = {
-      lsp_format = "fallback",
+      lsp_format = "fallback"
     },
     -- Set up format-on-save
     format_on_save = { timeout_ms = 500 },
     -- Customize formatters
     formatters = {
+      eslint = {
+        command = "eslint",
+        args = { "--fix", "--stdin", "--stdin-filename", "$FILENAME" },
+        stdin = true,
+      },
       shfmt = {
         prepend_args = { "-i", "2" },
+      },
+      prettierd = {
+        condition = function()
+          return vim.fn.filereadable(".prettierrc") == 1 or
+              vim.fn.filereadable(".prettierrc.js") == 1 or
+              vim.fn.filereadable(".prettierrc.json") == 1 or
+              vim.fn.filereadable(".prettierrc.yaml") == 1 or
+              vim.fn.filereadable(".prettierrc.yml") == 1
+        end,
       },
       deno_fmt = {
         condition = function()
           return vim.fn.filereadable("deno.json") == 1 or vim.fn.filereadable("deno.jsonc") == 1
         end,
-      },
-      eslint_d = {
-        condition = function()
-          return vim.fn.filereadable(".eslintrc") == 1 or vim.fn.filereadable(".eslintrc.js") == 1 or
-              vim.fn.filereadable(".eslintrc.json") == 1 or vim.fn.filereadable(".eslintrc.yaml") == 1 or
-              vim.fn.filereadable(".eslintrc.yml") == 1
-        end,
-      },
+      }
     },
   },
   init = function()

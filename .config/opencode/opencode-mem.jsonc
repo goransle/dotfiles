@@ -1,0 +1,10 @@
+{
+  // Enable the local web UI.
+  "webServerEnabled": true,
+
+  // Avoid sending prompt/response context to a provider until you configure one on purpose.
+  "autoCaptureEnabled": false,
+
+  // Keep manual memory usage available without startup noise from missing provider config.
+  "showErrorToasts": false
+}

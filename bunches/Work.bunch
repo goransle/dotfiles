@@ -1,16 +1,10 @@
 (dnd)
-$ (defaultbrowser firefoxdeveloperedition &> /dev/null && ~/bunches/confirm-dialog &> /dev/null) || exit 0
 
-Amethyst
+$ borders active_color=0xFFFF8F00 inactive_color=0x00000000 width=10.0
 
+Mail
 Tidsbanken ~5
-ChatGPT ~10
+$ /Users/goranslettemark/code/work-dashboard/scripts/work-dashboard-bunch start --open
 
-Work-comms.bunch
-Tabby.bunch
+!$ borders width=0.0
 
-%Ghostty
-- {@t "nvim ~/notes/next.md" return}
-
-
-!$ (defaultbrowser firefox &> /dev/null && ~/bunches/confirm-dialog &> /dev/null) || exit 0

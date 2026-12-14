@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@opentui/solid"
+  },
+  "include": ["rpc.ts", "panel-state.ts", "tui-setup.ts", "tui.tsx", "index.ts"],
+  "exclude": ["**/*.test.ts", "tests"]
+}

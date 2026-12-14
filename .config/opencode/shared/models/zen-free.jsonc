@@ -1,0 +1,20 @@
+{
+  // OpenCode Zen free tier models
+  // Best for: Cost-free experimentation
+  "model": "opencode/big-pickle",
+  "small_model": "opencode/gpt-5-nano",
+  "provider": {
+    "opencode": {
+      "name": "OpenCode Zen",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://opencode.ai/zen/v1"
+      }
+    }
+  },
+  "agents": {
+    "orchestrators": "opencode/big-pickle",
+    "implementation": "opencode/mimo-v2-pro-free",
+    "specialists": "opencode/gpt-5-nano"
+  }
+}

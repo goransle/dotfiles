@@ -1,0 +1,6 @@
+{
+  "ranking": ["H", "G", "I", "A", "C", "F", "B", "D", "J", "E"],
+  "reason": "H ties the lockfile path and integrity to the tarball bytes, checks the actual resolver for public code and CSS, and requires a browser assertion that the group spans its intended children. It also covers a shipped CLI and specifies how to pack an exact PR revision.",
+  "weakness": "H asks for Node and package manager versions in the PR note but omits resolved peer versions, which can determine whether the example installs or behaves the same way when replayed.",
+  "alternative": "G gives clearer Fail and Blocked criteria and retains the lockfile, but its example checks general header structure without requiring the group to span the intended children, and its source-build instructions are less explicit about packing the assembled publish directory."
+}

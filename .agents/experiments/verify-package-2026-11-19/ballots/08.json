@@ -1,0 +1,6 @@
+{
+  "ranking": ["I", "H", "C", "D", "G", "B", "A", "F", "J", "E"],
+  "reason": "I requires package-manager evidence tying the installation to the archive, verifies resolution through the actual runner or bundler, and gates a pass on the runtime assertion. Its Grid example checks header span and, when promised, a computed style from the shipped CSS.",
+  "weakness": "I asks for the exact source revision but does not explicitly require a clean checkout, so uncommitted changes could enter a locally built tarball attributed to that revision.",
+  "alternative": "H adds a separate checkout and explicitly verifies CSS resolution, but it requires lockfile integrity without allowing equivalent package-manager evidence and leaves peer versions out of the PR note."
+}

@@ -1,8 +1,8 @@
 return {
   'nvim-lualine/lualine.nvim',
   dependencies = {
-    { 'kyazdani42/nvim-web-devicons', opt = true },
-    { 'shaunsingh/solarized.nvim', opt = true }
+    'nvim-tree/nvim-web-devicons',
+    'shaunsingh/solarized.nvim',
   },
   config = function()
     require('lualine').setup {

@@ -1,7 +1,7 @@
 return {
   'folke/todo-comments.nvim',
   name = 'todo-comments',
-  dependencies = { 'plenary' },
+  dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('todo-comments').setup({
       keywords = {

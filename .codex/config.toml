@@ -1,0 +1,19 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+personality = "pragmatic"
+plan_mode_reasoning_effort = "max"
+service_tier = "default"
+web_search = "indexed"
+
+[agents]
+enabled = true
+
+[features]
+hooks = true
+multi_agent = true
+apps = true
+prevent_idle_sleep = true
+js_repl = false
+terminal_resize_reflow = true
+memories = true
+goals = true

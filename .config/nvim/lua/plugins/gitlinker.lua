@@ -1,6 +1,6 @@
 return {
   'ruifm/gitlinker.nvim',
-  dependencies = { 'plenary' },
+  dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('gitlinker').setup()
 
